@@ -1,12 +1,15 @@
+import 'package:bloc/bloc.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:news_app/bloc_observer.dart';
 import 'package:news_app/my_theme.dart';
-
 import 'category/category_details.dart';
 import 'home/home_screen.dart';
 import 'news_content/news_details_screen.dart';
 
 void main(){
+  Bloc.observer = MyBlocObserver();
+
   runApp(MyApp());
 }
 
