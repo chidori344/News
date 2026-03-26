@@ -8,7 +8,7 @@ import 'api_constants.dart';
 import '../model/news_response.dart';
 
 class ApiManager{
-static Future<SourceResponse> getSources(String categoryId,) async{
+ Future<SourceResponse> getSources(String categoryId,) async{
   /*
   https://newsapi.org/v2/top-headlines/sources?apiKey=d7c3238c0023499fa90151e750bbb445
    */
@@ -28,7 +28,7 @@ static Future<SourceResponse> getSources(String categoryId,) async{
   }
 
   }
-static Future<NewsResponse> getNewsBySourceId({String? sourceId, String? searchKeyWord}) async {
+ Future<NewsResponse> getNewsBySourceId({String? sourceId, String? searchKeyWord}) async {
   // Create a map for parameters and only add them if they aren't null or empty
   Map<String, dynamic> queryParameters = {
     'apiKey': 'd7c3238c0023499fa90151e750bbb445',

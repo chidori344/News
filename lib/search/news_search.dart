@@ -35,6 +35,7 @@ class NewsSearch extends SearchDelegate{
 
   @override
   Widget? buildLeading(BuildContext context) {
+
     return IconButton(onPressed: (){
       Navigator.pop(context);
     }, icon: Icon(Icons.clear));
@@ -43,6 +44,8 @@ class NewsSearch extends SearchDelegate{
   @override
   @override
   Widget buildResults(BuildContext context) {
+    ApiManager? apiManager;
+
     // 1. Prevent the API call if the query is empty
     if (query.trim().isEmpty) {
       return const Center(
@@ -51,8 +54,9 @@ class NewsSearch extends SearchDelegate{
     }
 
     return FutureBuilder<NewsResponse>(
-      // 2. Pass the query to your ApiManager
-      future: ApiManager.getNewsBySourceId(searchKeyWord: query),
+
+    // 2. Pass the query to your ApiManager
+      future: apiManager!.getNewsBySourceId(searchKeyWord: query),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(child: CircularProgressIndicator());
